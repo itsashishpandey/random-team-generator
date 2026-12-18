@@ -22,7 +22,3 @@ The About Us page includes links to the Triple Minds website, LinkedIn, and a ma
 ## Availability and changes
 
 We may update the app or these terms. The app is provided as available, and features may change. To the extent permitted by applicable law, Triple Minds does not guarantee that the app will be error free or that its team assignments will suit every purpose.
-
-## Contact
-
-Questions about these terms can be sent to [sales@tripleminds.co](mailto:sales@tripleminds.co). You can also call +91 080545 00666 or write to Triple Minds at 3rd Floor, IT TOWER, E-261, Phase 8B, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 160055.
