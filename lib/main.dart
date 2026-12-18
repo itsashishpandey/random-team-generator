@@ -12,7 +12,18 @@ const _pale = Color(0xFFF3F8FE);
 const _privacyUrl =
     'https://github.com/itsashishpandey/random-team-generator/blob/main/README.md';
 
-void main() => runApp(const RandomTeamApp());
+const _systemUiStyle = SystemUiOverlayStyle(
+  statusBarColor: Color(0xFFE8F3FF),
+  statusBarIconBrightness: Brightness.dark,
+  systemNavigationBarColor: Colors.black,
+  systemNavigationBarIconBrightness: Brightness.light,
+);
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(_systemUiStyle);
+  runApp(const RandomTeamApp());
+}
 
 class RandomTeamApp extends StatelessWidget {
   const RandomTeamApp({super.key});
@@ -22,6 +33,10 @@ class RandomTeamApp extends StatelessWidget {
     return MaterialApp(
       title: 'Random Team Generator',
       debugShowCheckedModeBanner: false,
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: _systemUiStyle,
+        child: child ?? const SizedBox.shrink(),
+      ),
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: _pale,
@@ -30,6 +45,7 @@ class RandomTeamApp extends StatelessWidget {
           backgroundColor: _pale,
           foregroundColor: _darkBlue,
           centerTitle: false,
+          systemOverlayStyle: _systemUiStyle,
         ),
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
@@ -413,8 +429,10 @@ class _MainScreenState extends State<MainScreen> {
                           TextField(
                             controller: _namesController,
                             onChanged: (_) => setState(() {}),
+                            onTapOutside: (_) =>
+                                FocusManager.instance.primaryFocus?.unfocus(),
                             minLines: 6,
-                            maxLines: 9,
+                            maxLines: 6,
                             textCapitalization: TextCapitalization.words,
                             decoration: const InputDecoration(
                               hintText:
