@@ -1,4 +1,4 @@
-# random-team-generator
+# Random Team Generator
 
 
 **Last updated: December 18, 2026**
